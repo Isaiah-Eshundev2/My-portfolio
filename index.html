@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isaiah Eshun | Aspiring Software Developer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2.5rem 0;
+    }
+
+    .hero-text {
+      flex: 1 1 380px;
+    }
+
+    .greeting {
+      margin: 0 0 0.25rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      line-height: 1.2;
+    }
+
+    .role {
+      margin: 0.4rem 0 0.9rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .intro {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .portrait {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    /* Sections */
+    section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+    }
+
+    .edu-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .edu-item h3,
+    .project-card h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.05rem;
+    }
+
+    .edu-item p,
+    .project-card p,
+    .contact-list p {
+      margin: 0.2rem 0;
+      color: var(--muted);
+    }
+
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0;
+      margin: 0 0 0.85rem;
+    }
+
+    .skills-list li {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .project-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 0 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">Isaiah</a>
+      <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav"></button>
+      <nav id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="home" class="hero">
+      <div class="hero-text">
+        <p class="greeting">Hello, I'm</p>
+        <h1>Isaiah Eshun</h1>
+        <p class="role">Aspiring Software Developer</p>
+        <p class="intro">
+          I am an Information Technology student passionate about programming, technology, and creating innovative digital solutions.
+        </p>
+        <a href="#contact" class="btn">Get in touch</a>
+      </div>
+      <img src="image/profile.jpg" alt="portrait of Isaiah Eshun" class="portrait" />
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p>
+        I am a Diploma in Information Technology student at Takoradi Technical University. I am passionate about software development, problem solving, and learning new technologies. My goal is to become a skilled software developer and create solutions that make a positive impact.
+      </p>
+    </section>
+
+    <section id="education">
+      <h2>Educational Background</h2>
+      <div class="edu-item">
+        <h3>Takoradi Technical University</h3>
+        <p>Diploma in Information Technology</p>
+        <p>2026 &ndash; present</p>
+      </div>
+      <div class="edu-item">
+        <h3>Adisadel College</h3>
+        <p>West African Senior School Certificate Examination (WASSCE)</p>
+        <p>Completed: 2025</p>
+      </div>
+      <div class="edu-item">
+        <h3>Asratoase D/A Basic School</h3>
+        <p>Basic Education Certificate Examination (BECE)</p>
+        <p>Completed: 2022</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <ul class="skills-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>PHP</li>
+        <li>Go</li>
+        <li>Swift</li>
+        <li>Kotlin</li>
+        <li>C++</li>
+        <li>C#</li>
+      </ul>
+      <p class="note">Currently developing my programming skills.</p>
+    </section>
+
+<section id="projects">
+      <h2>My project</h2>
+      <div class="project-card">
+        <div class="project-header">
+          <h3>NEXORA</h3>
+          <span class="status-badge">In Development</span>
+        </div>
+        <p>
+          A personal web-to-app project focused on modern communication, user authentication, and digital utility features.
+        </p>
+        <ul class="project-highlights">
+          <li>Responsive user interface built for desktop and mobile browsers</li>
+          <li>User authentication and real-time backend integration</li>
+          <li>Modular JavaScript architecture for fast feature updates</li>
+        </ul>
+        <div class="tech-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>Firebase</span>
+        </div>
+      </div>
+    </section>
+
+<section id="contact">
+      <h2>Contact me</h2>
+      <div class="contact-list">
+        <p><strong>Phone:</strong> <a href="tel:0531587547">0531587547</a></p>
+        <p><strong>Email:</strong> <a href="mailto:isaiaheshun934@gmail.com">isaiaheshun934@gmail.com</a></p>
+        <p><strong>Location:</strong> Ghana</p>
+      </div>
+
+      <form id="contact-form" class="contact-form">
+        <div class="form-group">
+          <label for="sender-name">Your Name</label>
+          <input type="text" id="sender-name" name="name" placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="sender-email">Your Email</label>
+          <input type="email" id="sender-email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="sender-message">Message</label>
+          <textarea id="sender-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send Message</button>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Isaiah Eshun. All Rights Reserved.
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = primaryNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    primaryNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        primaryNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
