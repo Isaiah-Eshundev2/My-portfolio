@@ -188,3 +188,16 @@ section {
   object-position: 50% 15%;
   transform: scale(1.35);
 }
+/* Mobile Layout Adjustment */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: center; /* centers the text block and photo horizontally */
+    text-align: center; /* optional: centers your name and bio on mobile */
+  }
+  .portrait-box {
+    margin-top: 28px;     /* adds space bellow the "Get in touch" button */
+    margin-left: auto;   /* centers the photo box */
+    margin-right: auto; /* centers the photo box */
+  }
+}
